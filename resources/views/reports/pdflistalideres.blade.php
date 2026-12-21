@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>LISTA DE LIDERES</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <style>
+        @page {
+            margin: 0cm 0cm;
+            font-size: 10px;
+        }
+
+        body {
+            margin: 3cm 2cm 2cm;
+        }
+
+        header {
+            position: fixed;
+            top: 0cm;
+            left: 0cm;
+            right: 0cm;
+            height: 2cm;
+            background-color: #46C66B;
+            color: white;
+            text-align: center;
+            line-height: 20px;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0cm;
+            left: 0cm;
+            right: 0cm;
+            height: 2cm;
+            background-color: #46C66B;
+            color: white;
+            text-align: center;
+            line-height: 25px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <div class="container">
+            <h5 style="text-align: center"><strong>LISTA DE LIDERES</strong></h5>
+            <table class="table table-striped text-center">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Lider</th>
+                        <th scope="col">Departamento</th>
+                        <th scope="col">Cargo</th>
+                    </tr>
+                </thead>
+                <?php $cont = 1;
+                $lid = ""; ?>
+                <tbody>
+                    @foreach ($lideres as $ld)
+                        <tr>
+                            <?php echo ( $ld->mdMieNmie == $lid ? '<td></td>' : '<td>'. $cont .'</td>')?>
+                            <?php echo ( $ld->mdMieNmie == $lid ? '<td></td>' : '<td>'. $ld->mdMieNmie .'</td>')?>
+                            <td>{{ $ld->maDepNdep }}</td>
+                            <td>{{ $ld->maCarNom }}</td>
+                            <?php if($lid != $ld->mdMieNmie){ $cont++; $lid = $ld->mdMieNmie;}?>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+
+</html>
